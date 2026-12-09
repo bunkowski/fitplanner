@@ -262,3 +262,1055 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   FITPLANNER VOLT — CUSTOM DESIGN SYSTEM
+   ========================================= */
+
+.volt-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+}
+
+.volt-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 32px 20px;
+  background: #0e1016;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.volt-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 65px;
+}
+
+.volt-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #090b10;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(196, 245, 66, 0.18);
+  transform: rotate(-6deg);
+}
+
+.volt-brand strong {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.volt-brand strong span {
+  color: var(--accent);
+}
+
+.volt-brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.volt-nav-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 0 12px 16px;
+  font-weight: 700;
+}
+
+.volt-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.volt-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 14px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.volt-nav:hover {
+  background: var(--surface-light);
+  color: var(--foreground);
+}
+
+.volt-nav.active {
+  background: rgba(196, 245, 66, 0.08);
+  border-color: rgba(196, 245, 66, 0.15);
+  color: var(--accent);
+}
+
+.volt-nav.active::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 0 15px var(--accent);
+}
+
+.volt-sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 10px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.volt-sidebar-bottom small {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+.volt-online {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.volt-main {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  padding: 36px 40px;
+  margin: 0 auto;
+}
+
+.volt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.volt-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 5px 0 0;
+}
+
+.volt-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.volt-shell .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.volt-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 290px;
+  padding: 40px;
+  margin-bottom: 24px;
+  border-radius: 26px;
+  border: 1px solid #343b2a;
+  background:
+    radial-gradient(
+      ellipse at 85% 50%,
+      rgba(196, 245, 66, 0.14),
+      transparent 55%
+    ),
+    linear-gradient(120deg, #171c19, #11151e);
+  display: flex;
+  align-items: center;
+}
+
+.volt-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px
+    );
+  background-size: 35px 35px;
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.volt-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 65%;
+}
+
+.volt-hero .volt-eyebrow {
+  color: var(--accent);
+}
+
+.volt-hero h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+.volt-hero h2 span {
+  color: var(--accent);
+}
+
+.volt-hero p {
+  color: var(--muted);
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.volt-wave {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  bottom: 0;
+  width: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.volt-wave div {
+  flex: 1;
+  max-width: 7px;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    #536d1c
+  );
+  opacity: 0.75;
+  box-shadow: 0 0 18px rgba(196, 245, 66, 0.2);
+}
+
+.volt-wave div:nth-child(3n) {
+  background: linear-gradient(
+    180deg,
+    var(--accent-purple),
+    #534182
+  );
+}
+
+.volt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.volt-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #1b1f29,
+    #12151d
+  );
+  transition: border-color 0.25s ease;
+}
+
+.volt-stat:hover {
+  border-color: rgba(196, 245, 66, 0.4);
+}
+
+.volt-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: rgba(196, 245, 66, 0.08);
+  color: var(--accent);
+}
+
+.volt-stat:nth-child(even) .volt-stat-icon {
+  background: rgba(167, 139, 250, 0.1);
+  color: var(--accent-purple);
+}
+
+.volt-stat > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.volt-stat strong {
+  font-size: clamp(22px, 2.5vw, 34px);
+  letter-spacing: -1.5px;
+  font-weight: 800;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.volt-panel {
+  min-width: 0;
+  padding: 26px;
+  background: rgba(18, 21, 29, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.volt-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.volt-panel h2,
+.volt-panel-heading h2 {
+  font-size: 22px;
+  font-weight: 750;
+  margin: 6px 0 0;
+}
+
+.volt-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: var(--muted);
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.volt-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  background: #0c0f16;
+  margin-bottom: 20px;
+}
+
+.volt-search:focus-within {
+  border-color: var(--accent);
+}
+
+.volt-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: var(--foreground);
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.volt-workouts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.volt-workout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #161922;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.volt-workout:hover {
+  background: #1b2029;
+  border-color: #444c5c;
+}
+
+.volt-workout-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(196, 245, 66, 0.08);
+  color: var(--accent);
+  border-radius: 14px;
+}
+
+.volt-workout-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.volt-workout-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.volt-workout-info span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.volt-workout-info p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.volt-workout-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.volt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #202530;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.volt-icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(196, 245, 66, 0.07);
+}
+
+.volt-icon-btn.danger:hover {
+  color: #ff6b81;
+  border-color: #ff6b81;
+  background: rgba(255, 107, 129, 0.08);
+}
+
+.volt-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(196, 245, 66, 0.2);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.volt-details:hover {
+  background: var(--accent);
+  color: #090b10;
+}
+
+.volt-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.volt-empty svg {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.volt-empty h3 {
+  font-size: 18px;
+  color: var(--foreground);
+}
+
+.volt-empty p {
+  font-size: 13px;
+}
+
+.volt-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.volt-weekday {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px;
+  font-weight: 600;
+}
+
+.volt-day {
+  min-height: 115px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border);
+  background: #161922;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.volt-day:hover {
+  border-color: #515969;
+}
+
+.volt-day.today {
+  border-color: var(--accent);
+  background: rgba(196, 245, 66, 0.04);
+}
+
+.volt-day-number {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.volt-day-number:hover,
+.volt-day.today .volt-day-number {
+  background: var(--accent);
+  color: #090b10;
+}
+
+.volt-calendar-event {
+  display: block;
+  padding: 7px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: rgba(196, 245, 66, 0.1);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.volt-calendar-event:hover {
+  background: var(--accent);
+  color: #090b10;
+}
+
+.volt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(7px);
+}
+
+.volt-drawer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  padding: 32px;
+  background: #141720;
+  border-left: 1px solid var(--border);
+  box-shadow: -20px 0 80px rgba(0,0,0,0.4);
+  overflow-y: auto;
+}
+
+.volt-toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  background: #202a17;
+  border: 1px solid rgba(196, 245, 66, 0.3);
+  border-radius: 14px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+.volt-footer {
+  text-align: center;
+  padding: 35px 0 5px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.volt-shell button:focus-visible,
+.volt-shell a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .volt-shell {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .volt-sidebar {
+    padding: 25px 12px;
+    align-items: center;
+  }
+
+  .volt-brand {
+    margin-bottom: 45px;
+  }
+
+  .volt-brand > div:last-child,
+  .volt-nav span,
+  .volt-nav-label,
+  .volt-sidebar-bottom {
+    display: none;
+  }
+
+  .volt-nav {
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .volt-nav.active::before {
+    left: -13px;
+  }
+
+  .volt-main {
+    padding: 28px;
+  }
+
+  .volt-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .volt-shell {
+    display: block;
+  }
+
+  .volt-sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: auto;
+    padding: 8px 10px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    background: rgba(14, 16, 22, 0.95);
+    backdrop-filter: blur(20px);
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .volt-brand {
+    display: none;
+  }
+
+  .volt-navigation {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+  }
+
+  .volt-nav {
+    flex-direction: column;
+    padding: 9px 5px;
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .volt-nav span {
+    display: block;
+  }
+
+  .volt-nav.active::before {
+    display: none;
+  }
+
+  .volt-main {
+    padding: 20px 14px 100px;
+  }
+
+  .volt-header h1 {
+    font-size: 24px;
+  }
+
+  .volt-header .btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .volt-hero {
+    padding: 24px;
+    min-height: 260px;
+    border-radius: 20px;
+  }
+
+  .volt-hero-content {
+    max-width: 100%;
+  }
+
+  .volt-hero h2 {
+    font-size: 40px;
+    letter-spacing: -2px;
+  }
+
+  .volt-wave {
+    opacity: 0.15;
+    width: 65%;
+  }
+
+  .volt-stats {
+    gap: 10px;
+  }
+
+  .volt-stat {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .volt-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .volt-panel h2 {
+    font-size: 18px;
+  }
+
+  .volt-workout {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .volt-workout-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .volt-calendar {
+    gap: 3px;
+  }
+
+  .volt-day {
+    padding: 3px;
+    min-height: 75px;
+    border-radius: 6px;
+  }
+
+  .volt-weekday {
+    padding: 5px 0;
+    font-size: 10px;
+  }
+
+  .volt-calendar-event {
+    font-size: 9px;
+    padding: 3px;
+  }
+
+  .volt-drawer {
+    padding: 22px;
+  }
+
+  .volt-toast {
+    bottom: 90px;
+    left: 15px;
+    right: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volt-wave div {
+    transform: none !important;
+  }
+}
+
+/* VOLT — TRAINING SESSION */
+
+.volt-hero-content h2,
+.volt-hero-content p {
+  overflow-wrap: anywhere;
+}
+
+.volt-performance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.volt-record {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(167, 139, 250, 0.17),
+      transparent 65%
+    ),
+    #15141f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.volt-record-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 17px;
+  color: var(--accent-purple);
+  margin-bottom: 24px;
+}
+
+.volt-record .volt-eyebrow {
+  color: var(--accent-purple);
+}
+
+.volt-record h2 {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.volt-record p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.volt-record-value {
+  display: block;
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 900;
+  color: var(--accent-purple);
+  letter-spacing: -3px;
+  line-height: 1.2;
+  margin: 10px 0 24px;
+  overflow-wrap: anywhere;
+}
+
+.volt-record-value small {
+  font-size: 20px;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.volt-record-exercise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(167, 139, 250, 0.07);
+  border-radius: 12px;
+  color: var(--accent-purple);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.volt-exercise-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.volt-exercise {
+  min-width: 0;
+  padding: 20px;
+  background: linear-gradient(145deg, #1b1f29, #141720);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: border-color 0.2s ease;
+}
+
+.volt-exercise:hover {
+  border-color: rgba(196, 245, 66, 0.3);
+}
+
+.volt-exercise-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.volt-exercise-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.volt-exercise-metrics > div {
+  padding: 14px 10px;
+  background: #0e1118;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.volt-exercise-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.volt-exercise-metrics strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.volt-exercise-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.volt-exercise-volume svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.volt-exercise-volume strong {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.volt-volume-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(196, 245, 66, 0.2);
+  border-radius: 15px;
+  background: rgba(196, 245, 66, 0.05);
+  color: var(--accent);
+}
+
+.volt-volume-preview small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.volt-volume-preview strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+@media (max-width: 1250px) {
+  .volt-exercise-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .volt-performance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .volt-exercise {
+    padding: 14px;
+  }
+
+  .volt-exercise-metrics strong {
+    font-size: 19px;
+  }
+
+  .volt-exercise-top {
+    flex-wrap: wrap;
+  }
+
+  .volt-record {
+    padding: 22px;
+  }
+}
