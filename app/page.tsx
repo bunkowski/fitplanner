@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import StatCard from "@/components/StatCard";
+import Toast from "@/components/Toast";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import {
   Activity, Dumbbell, CalendarDays, LayoutDashboard,
@@ -84,13 +86,13 @@ export default function Home() {
     }
   }
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    void loadWorkouts();
-  }, 0);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void loadWorkouts();
+    }, 0);
 
-  return () => clearTimeout(timer);
-}, []);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!message) return;
@@ -109,8 +111,19 @@ useEffect(() => {
 
   async function saveWorkout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaving(true);
     setError("");
+
+    if (!name.trim()) {
+      setError("Podaj nazwę treningu.");
+      return;
+    }
+
+    if (!date) {
+      setError("Wybierz datę treningu.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const response = await fetch(
@@ -309,19 +322,13 @@ useEffect(() => {
                 <>
                   <div className="volt-stats">
                     {stats.map((stat, i) => (
-                      <motion.div
-                        className="volt-stat"
+                      <StatCard
                         key={stat.label}
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.07 }}
-                      >
-                        <div className="volt-stat-icon">
-                          <stat.icon size={20} />
-                        </div>
-                        <span>{stat.label}</span>
-                        <strong>{stat.value}</strong>
-                      </motion.div>
+                        label={stat.label}
+                        value={stat.value}
+                        icon={<stat.icon size={20} />}
+                        index={i}
+                      />
                     ))}
                   </div>
 
@@ -583,29 +590,58 @@ useEffect(() => {
                   <div className="alert alert-danger" role="alert">{error}</div>
                 )}
 
-                <form onSubmit={saveWorkout}>
-                  <label htmlFor="name" className="form-label">Nazwa treningu</label>
-                  <input
-                    id="name"
-                    className="form-control mb-4"
-                    placeholder="np. Push Day"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    autoFocus
-                  />
+                <form onSubmit={saveWorkout} noValidate>
+                  <div className="mb-4">
+                    <label htmlFor="name" className="form-label">
+                      Nazwa treningu
+                    </label>
 
-                  <label htmlFor="date" className="form-label">Data treningu</label>
-                  <input
-                    id="date"
-                    type="date"
-                    className="form-control mb-4"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    required
-                  />
+                    <input
+                      id="name"
+                      className={`form-control ${!name.trim() ? "is-invalid" : ""}`}
+                      placeholder="np. Push Day"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      aria-invalid={!name.trim()}
+                      aria-describedby="name-feedback"
+                      required
+                      autoFocus
+                    />
 
-                  <label htmlFor="notes" className="form-label">Notatki</label>
+                    {!name.trim() && (
+                      <div id="name-feedback" className="invalid-feedback">
+                        Podaj nazwę treningu.
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mb-4">
+                    <label htmlFor="date" className="form-label">
+                      Data treningu
+                    </label>
+
+                    <input
+                      id="date"
+                      type="date"
+                      className={`form-control ${!date ? "is-invalid" : ""}`}
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      aria-invalid={!date}
+                      aria-describedby="date-feedback"
+                      required
+                    />
+
+                    {!date && (
+                      <div id="date-feedback" className="invalid-feedback">
+                        Wybierz datę treningu.
+                      </div>
+                    )}
+                  </div>
+
+                  <label htmlFor="notes" className="form-label">
+                    Notatki
+                  </label>
+
                   <textarea
                     id="notes"
                     className="form-control mb-4"
@@ -617,27 +653,22 @@ useEffect(() => {
 
                   <button
                     className="btn btn-success w-100"
-                    disabled={saving}
+                    disabled={saving || !name.trim() || !date}
                     type="submit"
                   >
-                    {saving ? "Zapisywanie..." : editingId ? "Zapisz zmiany" : "Dodaj trening"}
+                    {saving
+                      ? "Zapisywanie..."
+                      : editingId
+                        ? "Zapisz zmiany"
+                        : "Dodaj trening"}
                   </button>
                 </form>
               </motion.section>
             </motion.div>
           )}
 
-          {message && (
-            <motion.div
-              className="volt-toast"
-              role="status"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 30 }}
-            >
-              <Zap size={20} /> {message}
-            </motion.div>
-          )}
+          <Toast key="workout-toast" message={message} />
+
         </AnimatePresence>
       </div>
     </MotionConfig>

@@ -87,3 +87,37 @@ POST /api/workouts
 - Klucze obce i integralność danych.
 - Konfiguracja przez zmienne środowiskowe.
 - Wykluczenie lokalnej bazy i pliku .env z repozytorium.
+
+## Interfejs użytkownika
+
+Aplikacja FitPlanner posiada pięć ekranów:
+
+- Dashboard – podsumowanie treningów, statystyki i wykres aktywności.
+- Treningi – lista treningów z wyszukiwaniem oraz operacjami CRUD.
+- Kalendarz – planowanie treningów według dat.
+- Statystyki – wizualizacja danych treningowych.
+- Szczegóły treningu – zarządzanie ćwiczeniami, seriami,
+  powtórzeniami i obciążeniem.
+
+Interfejs wykorzystuje Bootstrap, autorski motyw VOLT,
+Motion, Lucide React oraz Recharts.
+
+Zastosowano komponenty wielokrotnego użytku (StatCard i Toast),
+walidację formularzy, komunikaty błędów, potwierdzenia usuwania
+oraz powiadomienia o powodzeniu operacji.
+
+Aplikacja jest responsywna i dostosowana do urządzeń mobilnych.
+
+## Zrzuty ekranu
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Szczegóły treningu
+
+![Szczegóły treningu](screenshots/workout.png)
+
+### Widok mobilny
+
+![Widok mobilny](screenshots/mobile.png)

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import StatCard from "@/components/StatCard";
+import Toast from "@/components/Toast";
 import type { FormEvent } from "react";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import {
@@ -67,12 +69,12 @@ export default function WorkoutDetails() {
   }, [id]);
 
   useEffect(() => {
-  const timer = setTimeout(() => {
-    void loadData();
-  }, 0);
+    const timer = setTimeout(() => {
+      void loadData();
+    }, 0);
 
-  return () => clearTimeout(timer);
-}, [loadData]);
+    return () => clearTimeout(timer);
+  }, [loadData]);
 
   useEffect(() => {
     if (!message) return;
@@ -92,8 +94,33 @@ export default function WorkoutDetails() {
 
   async function saveExercise(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaving(true);
     setError("");
+
+    if (!name.trim()) {
+      setError("Podaj nazwę ćwiczenia.");
+      return;
+    }
+
+    if (!Number.isInteger(Number(sets)) || Number(sets) < 1) {
+      setError("Podaj poprawną liczbę serii.");
+      return;
+    }
+
+    if (!Number.isInteger(Number(reps)) || Number(reps) < 1) {
+      setError("Podaj poprawną liczbę powtórzeń.");
+      return;
+    }
+
+    if (
+      String(weight).trim() === "" ||
+      !Number.isFinite(Number(weight)) ||
+      Number(weight) < 0
+    ) {
+      setError("Podaj poprawne obciążenie.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const response = await fetch(
@@ -304,19 +331,13 @@ export default function WorkoutDetails() {
 
               <div className="volt-stats">
                 {stats.map((stat, i) => (
-                  <motion.div
+                  <StatCard
                     key={stat.label}
-                    className="volt-stat"
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                  >
-                    <div className="volt-stat-icon">
-                      <stat.icon size={20} />
-                    </div>
-                    <span>{stat.label}</span>
-                    <strong>{stat.value}</strong>
-                  </motion.div>
+                    label={stat.label}
+                    value={stat.value}
+                    icon={<stat.icon size={20} />}
+                    index={i}
+                  />
                 ))}
               </div>
 
@@ -541,69 +562,104 @@ export default function WorkoutDetails() {
                   </div>
                 )}
 
-                <form onSubmit={saveExercise}>
-                  <label htmlFor="exercise-name" className="form-label">
-                    Nazwa ćwiczenia
-                  </label>
-                  <input
-                    id="exercise-name"
-                    className="form-control mb-4"
-                    placeholder="np. Wyciskanie sztangi"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    autoFocus
-                  />
+                <form onSubmit={saveExercise} noValidate>
+                  <div className="mb-4">
+                    <label htmlFor="exercise-name" className="form-label">
+                      Nazwa ćwiczenia
+                    </label>
+                    <input
+                      id="exercise-name"
+                      className={`form-control ${!name.trim() ? "is-invalid" : ""}`}
+                      placeholder="np. Wyciskanie sztangi"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                      autoFocus
+                    />
+                    {!name.trim() && (
+                      <div className="invalid-feedback">
+                        Podaj nazwę ćwiczenia.
+                      </div>
+                    )}
+                  </div>
 
-                  <label htmlFor="sets" className="form-label">
-                    Liczba serii
-                  </label>
-                  <input
-                    id="sets"
-                    type="number"
-                    min="1"
-                    step="1"
-                    className="form-control mb-4"
-                    value={sets}
-                    onChange={(e) => setSets(e.target.value)}
-                    required
-                  />
+                  <div className="mb-4">
+                    <label htmlFor="sets" className="form-label">
+                      Liczba serii
+                    </label>
+                    <input
+                      id="sets"
+                      type="number"
+                      min="1"
+                      step="1"
+                      className={`form-control ${!Number.isInteger(Number(sets)) || Number(sets) < 1
+                          ? "is-invalid"
+                          : ""
+                        }`}
+                      value={sets}
+                      onChange={(e) => setSets(e.target.value)}
+                      required
+                    />
+                    <div className="invalid-feedback">
+                      Podaj liczbę całkowitą większą od zera.
+                    </div>
+                  </div>
 
-                  <label htmlFor="reps" className="form-label">
-                    Powtórzenia w serii
-                  </label>
-                  <input
-                    id="reps"
-                    type="number"
-                    min="1"
-                    step="1"
-                    className="form-control mb-4"
-                    value={reps}
-                    onChange={(e) => setReps(e.target.value)}
-                    required
-                  />
+                  <div className="mb-4">
+                    <label htmlFor="reps" className="form-label">
+                      Powtórzenia w serii
+                    </label>
+                    <input
+                      id="reps"
+                      type="number"
+                      min="1"
+                      step="1"
+                      className={`form-control ${!Number.isInteger(Number(reps)) || Number(reps) < 1
+                          ? "is-invalid"
+                          : ""
+                        }`}
+                      value={reps}
+                      onChange={(e) => setReps(e.target.value)}
+                      required
+                    />
+                    <div className="invalid-feedback">
+                      Podaj liczbę całkowitą większą od zera.
+                    </div>
+                  </div>
 
-                  <label htmlFor="weight" className="form-label">
-                    Obciążenie (kg)
-                  </label>
-                  <input
-                    id="weight"
-                    type="number"
-                    min="0"
-                    step="any"
-                    className="form-control mb-4"
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    required
-                  />
+                  <div className="mb-4">
+                    <label htmlFor="weight" className="form-label">
+                      Obciążenie (kg)
+                    </label>
+                    <input
+                      id="weight"
+                      type="number"
+                      min="0"
+                      step="any"
+                      className={`form-control ${String(weight).trim() === "" ||
+                          !Number.isFinite(Number(weight)) ||
+                          Number(weight) < 0
+                          ? "is-invalid"
+                          : ""
+                        }`}
+                      value={weight}
+                      onChange={(e) => setWeight(e.target.value)}
+                      required
+                    />
+                    <div className="invalid-feedback">
+                      Podaj obciążenie większe lub równe 0 kg.
+                    </div>
+                  </div>
 
                   <div className="volt-volume-preview mb-4">
                     <Activity size={22} />
                     <div>
                       <small>Planowana objętość</small>
                       <strong>
-                        {(Number(sets) * Number(reps) * Number(weight))
-                          .toLocaleString("pl-PL")} kg
+                        {Math.max(
+                          0,
+                          Number(sets) * Number(reps) * Number(weight)
+                        ).toLocaleString("pl-PL")} kg
                       </strong>
                     </div>
                   </div>
@@ -611,7 +667,17 @@ export default function WorkoutDetails() {
                   <button
                     type="submit"
                     className="btn btn-success w-100"
-                    disabled={saving}
+                    disabled={
+                      saving ||
+                      !name.trim() ||
+                      !Number.isInteger(Number(sets)) ||
+                      Number(sets) < 1 ||
+                      !Number.isInteger(Number(reps)) ||
+                      Number(reps) < 1 ||
+                      String(weight).trim() === "" ||
+                      !Number.isFinite(Number(weight)) ||
+                      Number(weight) < 0
+                    }
                   >
                     {saving
                       ? "Zapisywanie..."
@@ -624,17 +690,8 @@ export default function WorkoutDetails() {
             </motion.div>
           )}
 
-          {message && (
-            <motion.div
-              className="volt-toast"
-              role="status"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 30 }}
-            >
-              <Zap size={20} /> {message}
-            </motion.div>
-          )}
+          <Toast key="exercise-toast" message={message} />
+
         </AnimatePresence>
       </div>
     </MotionConfig>
