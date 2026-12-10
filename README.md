@@ -7,12 +7,19 @@ planujących treningi siłowe i monitorujących swoje postępy.
 Aplikacja umożliwia zarządzanie treningami oraz przypisanymi
 do nich ćwiczeniami.
 
-## Wykorzystane technologie
+## Wykorzystane frameworki i technologie
 
-- Next.js – aplikacja i API REST.
-- Bootstrap – interfejs użytkownika.
-- Playwright – testy automatyczne.
+- Next.js (kategoria A) – framework aplikacyjny.
+  Routing oparty na plikach, dynamiczne strony oraz API REST.
+- Bootstrap (kategoria B) – framework interfejsu użytkownika.
+  Responsywność, formularze, przyciski i walidacja wizualna.
+- Playwright (kategoria C) – framework testowy.
+  Automatyczne testy API oraz testy end-to-end.
 - SQLite – trwałe przechowywanie danych.
+- TypeScript – statyczne typowanie kodu.
+- Motion – animacje interfejsu.
+- Lucide React – ikony.
+- Recharts – wykresy i wizualizacja danych.
 
 ## Wymagania
 
@@ -80,14 +87,6 @@ POST /api/workouts
 - 400 – niepoprawne dane wejściowe.
 - 404 – zasób nie istnieje.
 
-## Bezpieczeństwo
-
-- Walidacja danych po stronie serwera.
-- Parametryzowane zapytania SQL.
-- Klucze obce i integralność danych.
-- Konfiguracja przez zmienne środowiskowe.
-- Wykluczenie lokalnej bazy i pliku .env z repozytorium.
-
 ## Interfejs użytkownika
 
 Aplikacja FitPlanner posiada pięć ekranów:
@@ -121,3 +120,57 @@ Aplikacja jest responsywna i dostosowana do urządzeń mobilnych.
 ### Widok mobilny
 
 ![Widok mobilny](screenshots/mobile.png)
+
+## Testy automatyczne
+
+Do testowania aplikacji wykorzystano Playwright
+(kategoria C – framework testowy).
+
+Przygotowano 12 testów automatycznych:
+- 8 testów API REST,
+- 4 testy interfejsu użytkownika.
+
+Testy obejmują operacje CRUD, walidację danych,
+scenariusze negatywne oraz responsywność aplikacji.
+
+Uruchomienie testów:
+
+```bash
+npx playwright install chromium
+npx playwright test
+```
+
+Testy korzystają z osobnej bazy fitplanner-test.db
+oraz serwera na porcie 3001.
+
+Wynik: 12/12 testów zakończonych powodzeniem.
+
+## Bezpieczeństwo
+
+Zastosowane zabezpieczenia:
+
+- Walidacja danych po stronie klienta i serwera.
+- Parametryzowane zapytania SQL.
+- Konfiguracja za pomocą zmiennych środowiskowych.
+- Wykluczenie pliku .env i baz danych z repozytorium.
+- Udostępnienie bezpiecznego pliku .env.example.
+- Obsługa błędów i odpowiednich kodów HTTP.
+- Kontrola historii Git pod kątem danych poufnych.
+- Klucze obce i integralność danych.
+
+Audyt zależności wykonano poleceniem npm audit.
+
+Wynik audytu (10.12.2026): 0 wykrytych podatności.
+W chwili wykonania audytu nie stwierdzono znanych
+podatności w zależnościach projektu.
+
+## Uruchomienie produkcyjne
+
+```bash
+npm install
+npm run build
+npm run start
+```
+
+Aplikacja dostępna jest pod adresem:
+http://localhost:3000
