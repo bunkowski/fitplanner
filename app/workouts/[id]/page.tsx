@@ -583,47 +583,49 @@ export default function WorkoutDetails() {
                     )}
                   </div>
 
-                  <div className="mb-4">
-                    <label htmlFor="sets" className="form-label">
-                      Liczba serii
-                    </label>
-                    <input
-                      id="sets"
-                      type="number"
-                      min="1"
-                      step="1"
-                      className={`form-control ${!Number.isInteger(Number(sets)) || Number(sets) < 1
-                          ? "is-invalid"
-                          : ""
-                        }`}
-                      value={sets}
-                      onChange={(e) => setSets(e.target.value)}
-                      required
-                    />
-                    <div className="invalid-feedback">
-                      Podaj liczbę całkowitą większą od zera.
+                  <div className="row g-3 mb-4">
+                    <div className="col-12 col-sm-6">
+                      <label htmlFor="sets" className="form-label">
+                        Liczba serii
+                      </label>
+                      <input
+                        id="sets"
+                        type="number"
+                        min="1"
+                        step="1"
+                        className={`form-control ${!Number.isInteger(Number(sets)) || Number(sets) < 1
+                            ? "is-invalid"
+                            : ""
+                          }`}
+                        value={sets}
+                        onChange={(e) => setSets(e.target.value)}
+                        required
+                      />
+                      <div className="invalid-feedback">
+                        Podaj liczbę całkowitą większą od zera.
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="mb-4">
-                    <label htmlFor="reps" className="form-label">
-                      Powtórzenia w serii
-                    </label>
-                    <input
-                      id="reps"
-                      type="number"
-                      min="1"
-                      step="1"
-                      className={`form-control ${!Number.isInteger(Number(reps)) || Number(reps) < 1
-                          ? "is-invalid"
-                          : ""
-                        }`}
-                      value={reps}
-                      onChange={(e) => setReps(e.target.value)}
-                      required
-                    />
-                    <div className="invalid-feedback">
-                      Podaj liczbę całkowitą większą od zera.
+                    <div className="col-12 col-sm-6">
+                      <label htmlFor="reps" className="form-label">
+                        Powtórzenia w serii
+                      </label>
+                      <input
+                        id="reps"
+                        type="number"
+                        min="1"
+                        step="1"
+                        className={`form-control ${!Number.isInteger(Number(reps)) || Number(reps) < 1
+                            ? "is-invalid"
+                            : ""
+                          }`}
+                        value={reps}
+                        onChange={(e) => setReps(e.target.value)}
+                        required
+                      />
+                      <div className="invalid-feedback">
+                        Podaj liczbę całkowitą większą od zera.
+                      </div>
                     </div>
                   </div>
 

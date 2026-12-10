@@ -7,25 +7,30 @@ planujących treningi siłowe i monitorujących swoje postępy.
 Aplikacja umożliwia zarządzanie treningami oraz przypisanymi
 do nich ćwiczeniami.
 
-## Wykorzystane frameworki i technologie
+## Wykorzystane frameworki
 
-- Next.js (kategoria A) – framework aplikacyjny.
-  Routing oparty na plikach, dynamiczne strony oraz API REST.
-- Bootstrap (kategoria B) – framework interfejsu użytkownika.
-  Responsywność, formularze, przyciski i walidacja wizualna.
-- Playwright (kategoria C) – framework testowy.
-  Automatyczne testy API oraz testy end-to-end.
-- SQLite – trwałe przechowywanie danych.
+| Framework | Wersja | Kategoria | Rola | Wykorzystane elementy |
+|---|---|---|---|---|
+| Next.js | 16.5.1 | A | Framework aplikacyjny | App Router, Route Handlers, routing dynamiczny, API REST |
+| Bootstrap | 5.3.9 | B | Framework UI | Formularze, przyciski, walidacja wizualna, klasy responsywne |
+| Playwright | 1.65.2 | C | Framework testowy | Testy API, testy E2E, scenariusze negatywne, test mobilny |
+
+### Dodatkowe technologie
+
 - TypeScript – statyczne typowanie kodu.
+- SQLite – trwałe przechowywanie danych.
 - Motion – animacje interfejsu.
 - Lucide React – ikony.
 - Recharts – wykresy i wizualizacja danych.
 
 ## Wymagania
 
-- Node.js
-- npm
+Środowisko wykorzystane podczas realizacji i testowania projektu:
+
+- Node.js 26.15.0
+- npm 11.21.3
 - Git
+- Przeglądarka Chromium
 
 ## Instalacja i uruchomienie
 
